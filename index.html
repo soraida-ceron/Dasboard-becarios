@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Becarios en Acción · Mayo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#f4f5f8;color:#1a1f3a;min-height:100vh}
+.page{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+
+/* HEADER */
+.hdr{background:#0f1b35;border-radius:16px;padding:2rem 2.5rem 1.75rem;position:relative;overflow:hidden;margin-bottom:1.25rem}
+.hdr::before{content:'';position:absolute;top:-60px;right:-40px;width:240px;height:240px;border-radius:50%;border:45px solid rgba(212,83,126,.12)}
+.hdr::after{content:'';position:absolute;bottom:-30px;right:200px;width:120px;height:120px;border-radius:50%;border:22px solid rgba(239,159,39,.1)}
+.hdr-inner{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.prog-badge{display:inline-block;background:#D4537E;color:#fff;font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;padding:4px 12px;border-radius:3px;margin-bottom:8px}
+.prog-title{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;line-height:1;color:#fff;margin-bottom:4px}
+.prog-sub{font-size:11px;color:rgba(255,255,255,.45);letter-spacing:1.5px;text-transform:uppercase}
+.hdr-links{display:flex;gap:8px;flex-wrap:wrap;align-self:flex-start;padding-top:4px}
+.hl{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:7px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer;border:none;letter-spacing:.3px}
+.hl-w{background:rgba(255,255,255,.1);color:#fff}.hl-w:hover{background:rgba(255,255,255,.18)}
+.hl-y{background:#D4537E;color:#fff}.hl-y:hover{background:#b8446a}
+.hdr-meta{display:flex;gap:2rem;margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.hm{display:flex;flex-direction:column;gap:2px}
+.hmv{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.5px;line-height:1;color:#fff}
+.hml{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1px}
+.am{color:#EF9F27}.pk{color:#D4537E}
+
+/* NOTICE BANNER */
+.notice{background:#fff;border:1px solid #e8edf5;border-left:3px solid #EF9F27;border-radius:10px;padding:10px 16px;margin-bottom:1.25rem;font-size:11.5px;color:#64748b;line-height:1.5}
+.notice strong{color:#1a1f3a}
+
+/* KPI GRID */
+.kpi-section{margin-bottom:1.25rem}
+.sec-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#94a3b8;margin-bottom:10px}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kc{background:#fff;border-radius:12px;padding:1.1rem 1.25rem;border:1px solid #e8edf5;position:relative;overflow:hidden}
+.kc::after{content:'';position:absolute;bottom:-14px;right:-14px;width:56px;height:56px;border-radius:50%;opacity:.07}
+.kc-bl::after{background:#378ADD}.kc-gr::after{background:#639922}
+.kc-pk::after{background:#D4537E}.kc-pu::after{background:#7F77DD}
+.kc-am::after{background:#EF9F27}
+.kl{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:6px}
+.kv{font-size:34px;font-family:'Bebas Neue',sans-serif;letter-spacing:.5px;line-height:1;margin-bottom:3px}
+.ks{font-size:10px;color:#94a3b8}
+.kb{height:3px;border-radius:2px;margin-top:10px;background:#f1f5f9;overflow:hidden}
+.kbf{height:100%;border-radius:2px}
+
+/* RESOURCES SPOTLIGHT */
+.resources{background:#0f1b35;border-radius:14px;padding:1.5rem 2rem;margin-bottom:1.25rem;display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:center}
+.res-left h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.5px;color:#fff;margin-bottom:4px}
+.res-left p{font-size:11px;color:rgba(255,255,255,.45);line-height:1.5}
+.res-right{display:flex;flex-direction:column;gap:10px}
+.res-card{background:rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:12px;text-decoration:none;transition:.15s;border:1px solid rgba(255,255,255,.06)}
+.res-card:hover{background:rgba(255,255,255,.12)}
+.res-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:16px}
+.ri-w{background:rgba(255,255,255,.1)}.ri-p{background:#D4537E}
+.res-text{display:flex;flex-direction:column;gap:1px}
+.rt-title{font-size:12px;font-weight:700;color:#fff}
+.rt-sub{font-size:10px;color:rgba(255,255,255,.4)}
+
+/* CHARTS */
+.charts-row{display:grid;grid-template-columns:3fr 2fr;gap:10px;margin-bottom:1.25rem}
+.cc{background:#fff;border-radius:12px;padding:1.25rem;border:1px solid #e8edf5}
+.ct{font-size:13px;font-weight:700;color:#1a1f3a;margin-bottom:2px}
+.cst{font-size:10px;color:#94a3b8;margin-bottom:12px}
+.legrow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+.li{display:flex;align-items:center;gap:4px;font-size:10px;color:#64748b}
+.lsq{width:9px;height:9px;border-radius:2px;flex-shrink:0}
+
+/* DRILLDOWN */
+.drill-section{background:#fff;border-radius:14px;padding:1.5rem;border:1px solid #e8edf5;margin-bottom:1.25rem}
+.drill-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;flex-wrap:wrap;gap:.5rem}
+.prog-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.pt{padding:6px 16px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer;border:1.5px solid #e2e8f0;background:#f8fafc;color:#64748b;transition:.15s;font-family:'DM Sans',sans-serif}
+.pt:hover{background:#f1f5f9}
+.pt.active{border-color:transparent;color:#fff}
+.pt-loc.active{background:#378ADD}.pt-for.active{background:#7F77DD}.pt-cor.active{background:#639922}
+.zone-buttons{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:1rem}
+.zb{padding:5px 12px;border-radius:14px;font-size:10px;font-weight:600;cursor:pointer;border:1px solid #e2e8f0;background:#fff;color:#64748b;transition:.15s;font-family:'DM Sans',sans-serif}
+.zb:hover{background:#f8fafc;border-color:#94a3b8}
+.zb.sel{background:#0f1b35;color:#fff;border-color:#0f1b35}
+.zb-future{border-style:dashed;color:#94a3b8;cursor:pointer;background:#fafafa}
+.zb-future:hover{background:#f1f5f9}
+.detail-panel{display:none;background:#f8fafc;border-radius:12px;padding:1.25rem;border:1px solid #e8edf5}
+.detail-panel.show{display:block}
+.dp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.dp-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.3px;color:#1a1f3a}
+.dp-sub{font-size:10px;color:#94a3b8;margin-top:1px}
+.dp-right{text-align:right}
+.dp-total{font-family:'Bebas Neue',sans-serif;font-size:34px;letter-spacing:.5px;line-height:1;color:#1a1f3a}
+.dp-tl{font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+.dp-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1rem}
+.dps{background:#fff;border-radius:10px;padding:10px 8px;text-align:center;border:1px solid #e8edf5}
+.dpsv{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.3px;line-height:1;margin-bottom:2px}
+.dpsl{font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+.dp-bars{display:flex;flex-direction:column;gap:7px;margin-bottom:.75rem}
+.dpbrow{display:flex;align-items:center;gap:8px;font-size:10px}
+.dpbl{width:72px;text-align:right;color:#64748b;flex-shrink:0}
+.dpbt{flex:1;height:8px;background:#e8edf5;border-radius:4px;overflow:hidden}
+.dpbf{height:100%;border-radius:4px;transition:width .4s ease}
+.dpbv{width:26px;font-weight:700;color:#1a1f3a;font-size:11px}
+.dp-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:10px;font-size:10px;font-weight:700}
+
+/* EXPEDIENTES */
+.exp-section{margin-bottom:1.25rem}
+.exp-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.ec{background:#fff;border-radius:12px;padding:1rem;text-align:center;border:1px solid #e8edf5}
+.ei{font-size:22px;margin-bottom:6px}
+.ev{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.3px;line-height:1;margin-bottom:4px}
+.el{font-size:9px;color:#94a3b8;text-transform:uppercase;letter-spacing:.3px;line-height:1.4}
+.exp-note{background:#fff;border:1px solid #e8edf5;border-left:3px solid #378ADD;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:10.5px;color:#64748b;line-height:1.5}
+
+/* IMPACTO */
+.impact-section{margin-bottom:1.5rem}
+.impact-wrap{background:#fff;border-radius:14px;border:1px solid #e8edf5;overflow:hidden}
+.impact-top{background:#0f1b35;padding:1.25rem 1.75rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.impact-hero{display:flex;flex-direction:column;gap:2px}
+.ih-label{font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:1.5px}
+.ih-val{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:.5px;color:#EF9F27;line-height:1}
+.ih-sub{font-size:10px;color:rgba(255,255,255,.35);margin-top:2px}
+.impact-formula{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.if-item{background:rgba(255,255,255,.07);border-radius:8px;padding:8px 14px;text-align:center;border:1px solid rgba(255,255,255,.06)}
+.if-val{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:.3px;color:#fff;line-height:1}
+.if-lab{font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;margin-top:2px}
+.if-op{font-family:'Bebas Neue',sans-serif;font-size:22px;color:rgba(255,255,255,.3)}
+.impact-bottom{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.ib-card{padding:1.1rem 1.5rem;border-right:1px solid #e8edf5}
+.ib-card:last-child{border-right:none}
+.ib-label{font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.8px;font-weight:700;margin-bottom:5px}
+.ib-val{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.3px;color:#1a1f3a;line-height:1}
+.ib-sub{font-size:10px;color:#94a3b8;margin-top:3px}
+
+/* VACANTES PENDIENTES */
+.vac-section{margin-bottom:1.25rem}
+.vac-toggle{width:100%;background:#fff;border:1px solid #e8edf5;border-radius:12px;padding:1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-family:'DM Sans',sans-serif;transition:.15s;gap:1rem;flex-wrap:wrap}
+.vac-toggle:hover{background:#f8fafc;border-color:#cbd5e1}
+.vac-toggle[aria-expanded="true"]{border-radius:12px 12px 0 0;border-bottom-color:transparent}
+.vac-toggle-left{display:flex;align-items:center;gap:12px}
+.vac-icon{font-size:18px}
+.vac-toggle-title{font-size:14px;font-weight:700;color:#1a1f3a;text-align:left}
+.vac-toggle-sub{font-size:10px;color:#94a3b8;margin-top:2px;text-align:left}
+.vac-toggle-right{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.vac-chevron{font-size:11px;color:#94a3b8;margin-left:4px;transition:transform .25s}
+.vac-chevron.open{transform:rotate(180deg)}
+.vac-pill{display:inline-block;padding:3px 9px;border-radius:10px;font-size:9px;font-weight:800;letter-spacing:.3px}
+.vac-alta{background:#FAEEDA;color:#854F0B}
+.vac-media{background:#E6F1FB;color:#185FA5}
+.vac-crit{background:#FBEAF0;color:#993556}
+.vac-body{background:#fff;border:1px solid #e8edf5;border-top:none;border-radius:0 0 12px 12px;padding:1.25rem}
+.vac-group{margin-bottom:1.25rem}
+.vac-group-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.vac-table{width:100%;border-collapse:collapse;font-size:11px}
+.vac-table th{text-align:left;color:#94a3b8;font-weight:700;font-size:9px;text-transform:uppercase;letter-spacing:.8px;padding:6px 10px;border-bottom:1px solid #e8edf5}
+.vac-table td{padding:8px 10px;border-bottom:1px solid #f1f5f9;color:#1a1f3a;vertical-align:middle}
+.vac-table tr:last-child td{border-bottom:none}
+.vac-table strong{font-weight:700}
+.vac-bar-wrap{display:inline-block;width:60px;height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden;vertical-align:middle;margin-right:5px}
+.vac-bar-fill{height:100%;border-radius:3px}
+.vac-pct{font-size:10px;color:#64748b;font-weight:600}
+.vac-falt{font-family:'Bebas Neue',sans-serif;font-size:18px;color:#EF9F27;letter-spacing:.3px}
+.vac-note-row td{padding:2px 10px 6px}
+.vac-nota{font-size:10px;color:#64748b;background:#fafafa;border-radius:5px;padding:3px 10px;border-left:2px solid #EF9F27;display:inline-block}
+/* FOOTER */
+.footer{text-align:center;padding:1rem 0 .5rem;font-size:10px;color:#94a3b8}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-inner">
+    <div>
+      <div class="prog-badge">Price Shoes · Vinculación Estudiantil</div>
+      <div class="prog-title">Becarios en Acción</div>
+      <div class="prog-sub">Coordinación Nacional &nbsp;·&nbsp; Corte: Mayo 2026</div>
+    </div>
+    <div class="hdr-links">
+      <a class="hl hl-w" href="https://sites.google.com/view/becariosenaccin/programa-de-becarios?authuser=0" target="_blank">
+        🌐 Sitio del Programa
+      </a>
+      <a class="hl hl-y" href="https://www.youtube.com/@Becariosenacci%C3%B3n/videos" target="_blank">
+        ▶ +100 Videos YouTube
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- NOTICE -->
+<div class="notice">
+  <strong>Base de datos actualizada —</strong> Se integraron 23 nuevos becarios únicos del formulario de Apertura de Expediente (mar–may 2026). 15 registros del form ya existían en la base principal. Histórico oficial actualizado: <strong>415 becarios</strong>. La cobertura RH excluye el programa de Sistemas TI (en pausa, ver tarjeta de Proyecto Futuro).
+</div>
+
+<!-- KPI GRID -->
+<div class="kpi-section">
+  <div class="sec-label">Indicadores del programa</div>
+  <div class="kg">
+    <div class="kc kc-pu">
+      <div class="kl">Histórico total</div>
+      <div class="kv" style="color:#7F77DD">415</div>
+      <div class="ks">392 validados + 23 nuevos recientes</div>
+      <div class="kb"><div class="kbf" style="width:100%;background:#7F77DD"></div></div>
+    </div>
+    <div class="kc kc-bl">
+      <div class="kl">Solicitudes activas</div>
+      <div class="kv" style="color:#378ADD">96</div>
+      <div class="ks">Vacantes abiertas al corte</div>
+      <div class="kb"><div class="kbf" style="width:100%;background:#378ADD"></div></div>
+    </div>
+    <div class="kc kc-gr">
+      <div class="kl">Becarios activos</div>
+      <div class="kv" style="color:#639922">~99</div>
+      <div class="ks">76 validados + 23 nuevos</div>
+      <div class="kb"><div class="kbf" style="width:79%;background:#639922"></div></div>
+    </div>
+    <div class="kc kc-am">
+      <div class="kl">Cobertura RH Foráneas</div>
+      <div class="kv" style="color:#EF9F27">85.2%</div>
+      <div class="ks">Mejor indicador del programa</div>
+      <div class="kb"><div class="kbf" style="width:85.2%;background:#EF9F27"></div></div>
+    </div>
+  </div>
+  <div class="kg">
+    <div class="kc kc-pu">
+      <div class="kl">Concluidos</div>
+      <div class="kv" style="color:#7F77DD">215</div>
+      <div class="ks">54.8% del histórico total</div>
+    </div>
+    <div class="kc kc-am">
+      <div class="kl">Contratados</div>
+      <div class="kv" style="color:#EF9F27">33</div>
+      <div class="ks">8.4% conversión a empleo</div>
+    </div>
+    <div class="kc kc-pk">
+      <div class="kl">Bajas / Rotación</div>
+      <div class="kv" style="color:#D4537E">67</div>
+      <div class="ks">17.1% del histórico total</div>
+    </div>
+    <div class="kc kc-gr">
+      <div class="kl">Cobertura General</div>
+      <div class="kv" style="color:#639922">79.2%</div>
+      <div class="ks">Excl. Sistemas TI (proyecto futuro)</div>
+      <div class="kb"><div class="kbf" style="width:79.2%;background:#639922"></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- VACANTES PENDIENTES -->
+<div class="vac-section">
+  <button class="vac-toggle" onclick="toggleVac(this)" aria-expanded="false">
+    <div class="vac-toggle-left">
+      <span class="vac-icon">📌</span>
+      <div>
+        <div class="vac-toggle-title">Vacantes pendientes de cobertura</div>
+        <div class="vac-toggle-sub">13 áreas · 20 posiciones faltantes · + 5 TI Nacional (arranque pendiente)</div>
+      </div>
+    </div>
+    <div class="vac-toggle-right">
+      <span class="vac-pill vac-alta">Alta ×2</span>
+      <span class="vac-pill vac-media">Media ×5</span>
+      <span class="vac-pill vac-crit">Crítica ×8</span>
+      <span class="vac-chevron" id="vacChevron">▼</span>
+    </div>
+  </button>
+  <div class="vac-body" id="vacBody" style="display:none">
+
+    <!-- RH LOCALES -->
+    <div class="vac-group">
+      <div class="vac-group-title" style="color:#378ADD">▦ RH Locales — 7 posiciones faltantes</div>
+      <table class="vac-table">
+        <thead><tr><th>Zona</th><th>Solicitante</th><th>Perfil</th><th>Avance</th><th>Faltan</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Vallejo</strong></td>
+            <td>Lizeth Guadalupe Alanis Olguin</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:50%;background:#EF9F27"></div></div><span class="vac-pct">2/4 · 50%</span></td>
+            <td class="vac-falt">2</td>
+            <td><span class="vac-pill vac-alta">Alta</span></td>
+          </tr>
+          <tr>
+            <td><strong>Toluca</strong></td>
+            <td>Alondra Guadalupe Gabriel Abarca</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:50%;background:#EF9F27"></div></div><span class="vac-pct">2/4 · 50%</span></td>
+            <td class="vac-falt">2</td>
+            <td><span class="vac-pill vac-alta">Alta</span></td>
+          </tr>
+          <tr>
+            <td><strong>Arco Norte</strong></td>
+            <td>Flavia Hernández Hernández</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:75%;background:#378ADD"></div></div><span class="vac-pct">3/4 · 75%</span></td>
+            <td class="vac-falt">1</td>
+            <td><span class="vac-pill vac-media">Media</span></td>
+          </tr>
+          <tr>
+            <td><strong>Olivar del Conde</strong></td>
+            <td>Flavia Hernández Hernández</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:67%;background:#378ADD"></div></div><span class="vac-pct">2/3 · 67%</span></td>
+            <td class="vac-falt">1</td>
+            <td><span class="vac-pill vac-media">Media</span></td>
+          </tr>
+          <tr>
+            <td><strong>Naucalpan</strong></td>
+            <td>Alondra Guadalupe Gabriel Abarca</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:75%;background:#378ADD"></div></div><span class="vac-pct">3/4 · 75%</span></td>
+            <td class="vac-falt">1</td>
+            <td><span class="vac-pill vac-media">Media</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RH FORANEAS -->
+    <div class="vac-group">
+      <div class="vac-group-title" style="color:#7F77DD">◎ RH Foráneas — 4 posiciones faltantes</div>
+      <table class="vac-table">
+        <thead><tr><th>Zona</th><th>Solicitante</th><th>Perfil</th><th>Avance</th><th>Faltan</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Atemajac</strong></td>
+            <td>Griselda Susana Cirilo Mellado</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:25%;background:#D4537E"></div></div><span class="vac-pct">1/4 · 25%</span></td>
+            <td class="vac-falt" style="color:#D4537E">3</td>
+            <td><span class="vac-pill vac-crit">Crítica ⚠</span></td>
+          </tr>
+          <tr>
+            <td><strong>Aguascalientes</strong></td>
+            <td>María Elena Fortes Bustos</td>
+            <td>AE o Psicología afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:75%;background:#378ADD"></div></div><span class="vac-pct">3/4 · 75%</span></td>
+            <td class="vac-falt">1</td>
+            <td><span class="vac-pill vac-media">Media</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- GERENCIAS -->
+    <div class="vac-group">
+      <div class="vac-group-title" style="color:#639922">▲ Gerencias — 1 posición faltante</div>
+      <table class="vac-table">
+        <thead><tr><th>Área</th><th>Solicitante</th><th>Perfil</th><th>Avance</th><th>Faltan</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Gerencia Iztapalapa</strong></td>
+            <td>Mario González</td>
+            <td>—</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:67%;background:#378ADD"></div></div><span class="vac-pct">2/3 · 67%</span></td>
+            <td class="vac-falt">1</td>
+            <td><span class="vac-pill vac-media">Media</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- CORPORATIVO -->
+    <div class="vac-group">
+      <div class="vac-group-title" style="color:#D4537E">◈ Corporativo — 8 posiciones faltantes · Crítica / Urgente</div>
+      <table class="vac-table">
+        <thead><tr><th>Área</th><th>Solicitante</th><th>Perfil</th><th>Avance</th><th>Faltan</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>Atracción de Talento</strong></td>
+            <td>Ana Denisse Orozco Alcantara</td>
+            <td>—</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/2</span></td>
+            <td class="vac-falt" style="color:#D4537E">2</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Contraloria</strong></td>
+            <td>Mariana Coria</td>
+            <td>—</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/1</span></td>
+            <td class="vac-falt" style="color:#D4537E">1</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Importación Comercial</strong></td>
+            <td>Cynthia Janette Sánchez Cruz</td>
+            <td>—</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/1</span></td>
+            <td class="vac-falt" style="color:#D4537E">1</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Capacitación</strong></td>
+            <td>Ximena Ramirez Herrera</td>
+            <td>—</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/1</span></td>
+            <td class="vac-falt" style="color:#D4537E">1</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Ecomerce Mercadotecnia</strong></td>
+            <td>Sthefania Perez</td>
+            <td>Diseño Gráfico</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/1</span></td>
+            <td class="vac-falt" style="color:#D4537E">1</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Ecomerce Mercadotecnia</strong></td>
+            <td>Elizabeth Pedraza</td>
+            <td>AE o afín</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/1</span></td>
+            <td class="vac-falt" style="color:#D4537E">1</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+          <tr>
+            <td><strong>Recursos Humanos Corp.</strong></td>
+            <td>Guadalupe Robles</td>
+            <td>Administración</td>
+            <td><div class="vac-bar-wrap"><div class="vac-bar-fill" style="width:2%;background:#D4537E"></div></div><span class="vac-pct">0/1</span></td>
+            <td class="vac-falt" style="color:#D4537E">1</td>
+            <td><span class="vac-pill vac-crit">Crítica</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- TI NACIONAL -->
+    <div class="vac-group" style="margin-bottom:0">
+      <div class="vac-group-title" style="color:#7F77DD">🚀 TI Nacional — Pendiente de arranque</div>
+      <table class="vac-table">
+        <thead><tr><th>Programa</th><th>Responsable</th><th>Zonas involucradas</th><th>Posiciones</th><th>Estatus</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><strong>TI Nacional</strong></td>
+            <td>Isac León</td>
+            <td style="font-size:10px;color:#64748b">Ecatepec · Iztapalapa · Atemajac · Vallejo · Toluca · Darkstore</td>
+            <td><span style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:#7F77DD;letter-spacing:.3px">5</span></td>
+            <td><span class="vac-pill" style="background:#E6F1FB;color:#185FA5">⏭ Pendiente de arranque</span></td>
+          </tr>
+          <tr class="vac-note-row">
+            <td colspan="5"><span class="vac-nota">Este programa se activará una vez que se cuente con la luz verde institucional. Se están gestionando los convenios y perfiles necesarios.</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESOURCES SPOTLIGHT -->
+<div class="resources">
+  <div class="res-left">
+    <h3>Plataforma del Programa</h3>
+    <p>Recursos digitales desarrollados para fortalecer la experiencia del becario y apoyar la gestión administrativa del equipo a nivel nacional.</p>
+    <div style="margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
+      <div style="text-align:center">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#EF9F27;line-height:1">+100</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px">Videos</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#D4537E;line-height:1">10</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px">Módulos LMS</div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:24px;color:#7F77DD;line-height:1">21</div>
+        <div style="font-size:9px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px">Zonas</div>
+      </div>
+    </div>
+  </div>
+  <div class="res-right">
+    <a class="res-card" href="https://sites.google.com/view/becariosenaccin/programa-de-becarios?authuser=0" target="_blank">
+      <div class="res-icon ri-w">🌐</div>
+      <div class="res-text">
+        <span class="rt-title">Sitio del Programa — Becarios en Acción</span>
+        <span class="rt-sub">Proceso de admisión, módulos, gestión administrativa</span>
+      </div>
+      <span style="color:rgba(255,255,255,.3);font-size:14px">↗</span>
+    </a>
+    <a class="res-card" href="https://www.youtube.com/@Becariosenacci%C3%B3n/videos" target="_blank">
+      <div class="res-icon ri-p">▶</div>
+      <div class="res-text">
+        <span class="rt-title">Canal YouTube — +100 Videos</span>
+        <span class="rt-sub">Habilidades blandas, liderazgo y desarrollo profesional</span>
+      </div>
+      <span style="color:rgba(255,255,255,.3);font-size:14px">↗</span>
+    </a>
+  </div>
+</div>
+
+<!-- CHARTS -->
+<div class="charts-row">
+  <div class="cc">
+    <div class="ct">Ingresos mensuales al programa</div>
+    <div class="cst">Oct 2023 – May 2026 · Base integrada (BECARIOS GENERAL + Apertura de Expediente)</div>
+    <div style="position:relative;width:100%;height:220px">
+      <canvas id="lineChart" aria-label="Gráfica de ingresos mensuales oct 2023 a may 2026"></canvas>
+    </div>
+  </div>
+  <div class="cc">
+    <div class="ct">Distribución histórica</div>
+    <div class="cst">Total 415 becarios registrados</div>
+    <div class="legrow">
+      <span class="li"><span class="lsq" style="background:#7F77DD"></span>Concluidos 215</span>
+      <span class="li"><span class="lsq" style="background:#639922"></span>Activos ~99</span>
+      <span class="li"><span class="lsq" style="background:#D4537E"></span>Bajas 67</span>
+      <span class="li"><span class="lsq" style="background:#EF9F27"></span>Contratados 33</span>
+      <span class="li"><span class="lsq" style="background:#378ADD"></span>Backup 1</span>
+    </div>
+    <div style="position:relative;width:100%;height:185px">
+      <canvas id="donutChart" aria-label="Donut distribución de becarios"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- DRILLDOWN -->
+<div class="drill-section">
+  <div class="drill-header">
+    <div>
+      <div class="sec-label" style="margin-bottom:4px">Histórico por zona</div>
+      <div style="font-size:10px;color:#94a3b8">Selecciona un programa y luego una zona para ver el detalle completo</div>
+    </div>
+    <div class="prog-tabs">
+      <button class="pt pt-loc active" onclick="switchProg('local')">▦ RH Locales</button>
+      <button class="pt pt-for" onclick="switchProg('foranea')">◎ RH Foráneas</button>
+      <button class="pt pt-cor" onclick="switchProg('corpo')">◈ Corporativo</button>
+    </div>
+  </div>
+  <div class="zone-buttons" id="zoneBtns"></div>
+  <div class="detail-panel" id="detailPanel">
+    <div class="dp-top">
+      <div><div class="dp-title" id="dpTitle"></div><div class="dp-sub" id="dpSub"></div></div>
+      <div class="dp-right"><div class="dp-total" id="dpTotal"></div><div class="dp-tl">Total histórico</div></div>
+    </div>
+    <div class="dp-stats" id="dpStats"></div>
+    <div class="dp-bars" id="dpBars"></div>
+    <div class="dp-badges" id="dpBadges"></div>
+  </div>
+</div>
+
+<!-- EXPEDIENTES -->
+<div class="exp-section">
+  <div class="sec-label">Control de expedientes</div>
+  <div class="exp-grid">
+    <div class="ec">
+      <div class="ei">📋</div>
+      <div class="ev" style="color:#378ADD">415+</div>
+      <div class="el">Cartas de aceptación elaboradas</div>
+    </div>
+    <div class="ec">
+      <div class="ei">📄</div>
+      <div class="ev" style="color:#639922">215+</div>
+      <div class="el">Cartas de término entregadas</div>
+    </div>
+    <div class="ec">
+      <div class="ei">🪪</div>
+      <div class="ev" style="color:#D4537E">415+</div>
+      <div class="el">Credenciales especiales de becario</div>
+    </div>
+    <div class="ec">
+      <div class="ei">📝</div>
+      <div class="ev" style="color:#7F77DD">138+</div>
+      <div class="el">Convenios y trámites adicionales</div>
+    </div>
+    <div class="ec">
+      <div class="ei">⭐</div>
+      <div class="ev" style="color:#EF9F27">~138</div>
+      <div class="el">Casos con seguimiento especial</div>
+    </div>
+  </div>
+  <div class="exp-note">
+    <strong>Seguimiento especial:</strong> De cada 3 becarios, 1 requiere gestión adicional — firma de convenio con la institución educativa, carta de vinculación, trámites institucionales, seguimiento de documentación. Sobre 415 históricos ≈ 138 casos. Cada expediente incluye: INE, CURP, NSS, historial académico, CV, seguro y fotografía oficial.
+  </div>
+</div>
+
+<!-- IMPACTO ECONOMICO -->
+<div class="impact-section">
+  <div class="sec-label">Impacto económico del programa</div>
+  <div class="impact-wrap">
+    <div class="impact-top">
+      <div class="impact-hero">
+        <span class="ih-label">Ahorro generado · Oct 2024 – Oct 2025</span>
+        <span class="ih-val">$5,203,607</span>
+        <span class="ih-sub">equivalente en contratación de personal de mercado</span>
+      </div>
+      <div class="impact-formula">
+        <div class="if-item">
+          <div class="if-val">76</div>
+          <div class="if-lab">Becarios prom. / mes</div>
+        </div>
+        <div class="if-op">×</div>
+        <div class="if-item">
+          <div class="if-val">$5,706</div>
+          <div class="if-lab">Costo mercado CDMX</div>
+        </div>
+        <div class="if-op">=</div>
+        <div class="if-item">
+          <div class="if-val">$433,634</div>
+          <div class="if-lab">Ahorro mensual</div>
+        </div>
+        <div class="if-op">×</div>
+        <div class="if-item">
+          <div class="if-val">12</div>
+          <div class="if-lab">Meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="impact-bottom">
+      <div class="ib-card">
+        <div class="ib-label">Ahorro mensual promedio</div>
+        <div class="ib-val">$433,634</div>
+        <div class="ib-sub">vs. contratar personal equivalente</div>
+      </div>
+      <div class="ib-card">
+        <div class="ib-label">Costo de mercado · CDMX</div>
+        <div class="ib-val">$5,706</div>
+        <div class="ib-sub">por plaza equivalente / mes</div>
+      </div>
+      <div class="ib-card">
+        <div class="ib-label">Satisfacción Jefe Directo</div>
+        <div class="ib-val">8 / 10</div>
+        <div class="ib-sub">46 requisitores · 32 encuestados (69.6%)</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">Becarios en Acción · Price Shoes · Coordinación Nacional de Vinculación Estudiantil · Mayo 2026</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// MONTHLY CHART
+const ML=['Oct \'23','Nov \'23','Dic \'23','Ene \'24','Feb \'24','Mar \'24','Abr \'24','May \'24','Jun \'24','Jul \'24','Ago \'24','Sep \'24','Oct \'24','Nov \'24','Dic \'24','Ene \'25','Feb \'25','Mar \'25','Abr \'25','May \'25','Jun \'25','Jul \'25','Ago \'25','Sep \'25','Oct \'25','Nov \'25','Dic \'25','Ene \'26','Feb \'26','Mar \'26','Abr \'26','May \'26'];
+const MV=[2,2,4,9,31,3,13,22,16,24,8,8,16,8,22,7,24,16,28,27,16,25,51,34,15,18,11,36,39,22,16,8];
+new Chart(document.getElementById('lineChart'),{
+  type:'line',
+  data:{labels:ML,datasets:[{label:'Becarios ingresados',data:MV,borderColor:'#D4537E',backgroundColor:'rgba(212,83,126,0.08)',fill:true,tension:0.4,pointRadius:3,pointHoverRadius:6,pointBackgroundColor:'#D4537E',pointBorderColor:'#fff',pointBorderWidth:1.5,borderWidth:2.5}]},
+  options:{responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.raw+' becarios'},backgroundColor:'#0f1b35',titleColor:'#fff',bodyColor:'rgba(255,255,255,.8)',padding:10,cornerRadius:8}},
+    scales:{x:{ticks:{font:{size:9,family:"'DM Sans',sans-serif"},maxRotation:45,autoSkip:true,maxTicksLimit:16,color:'#94a3b8'},grid:{display:false},border:{color:'#e8edf5'}},
+    y:{ticks:{font:{size:9,family:"'DM Sans',sans-serif"},color:'#94a3b8'},grid:{color:'rgba(148,163,184,.15)'},border:{display:false},beginAtZero:true}}}
+});
+
+// DONUT CHART
+new Chart(document.getElementById('donutChart'),{
+  type:'doughnut',
+  data:{labels:['Concluidos','Activos (~)','Bajas','Contratados','Backup'],
+    datasets:[{data:[215,99,67,33,1],backgroundColor:['#7F77DD','#639922','#D4537E','#EF9F27','#378ADD'],borderWidth:3,borderColor:'#fff',hoverBorderColor:'#fff'}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'65%',
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{const t=415;return ' '+c.label+': '+c.raw+' ('+Math.round(c.raw/t*100)+'%)'}},backgroundColor:'#0f1b35',titleColor:'#fff',bodyColor:'rgba(255,255,255,.8)',padding:10,cornerRadius:8}}}
+});
+
+// ZONE DATA
+const ZONES={
+  local:[
+    {z:'Ecatepec',total:53,activo:10,concluido:27,baja:2,contratado:1,prog:'RH Operativo Local',cov:'Cubierto'},
+    {z:'Vallejo',total:48,activo:8,concluido:17,baja:5,contratado:3,prog:'RH Operativo Local',cov:'En proceso'},
+    {z:'Naucalpan',total:40,activo:6,concluido:25,baja:1,contratado:0,prog:'RH Operativo Local',cov:'En proceso'},
+    {z:'Arco Norte',total:35,activo:8,concluido:14,baja:6,contratado:0,prog:'RH Operativo Local',cov:'En proceso'},
+    {z:'CEDIS Tultitlan',total:30,activo:7,concluido:10,baja:2,contratado:0,prog:'RH Operativo Local',cov:'Cubierto'},
+    {z:'Iztapalapa',total:28,activo:7,concluido:12,baja:5,contratado:0,prog:'RH Operativo Local',cov:'Cubierto'},
+    {z:'Ixtapaluca',total:19,activo:3,concluido:10,baja:1,contratado:1,prog:'RH Operativo Local',cov:'Cubierto'},
+    {z:'Toluca',total:17,activo:7,concluido:4,baja:3,contratado:1,prog:'RH Operativo Local',cov:'En proceso'},
+    {z:'Olivar del Conde',total:15,activo:2,concluido:2,baja:5,contratado:2,prog:'RH Operativo Local',cov:'En proceso'},
+    {z:'Centro',total:13,activo:3,concluido:2,baja:5,contratado:0,prog:'RH Operativo Local',cov:'Cubierto'},
+    {z:'Darkstore',total:7,activo:2,concluido:2,baja:2,contratado:0,prog:'RH Operativo Local',cov:'Cubierto'},
+  ],
+  foranea:[
+    {z:'León',total:21,activo:3,concluido:7,baja:6,contratado:1,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+    {z:'Querétaro',total:19,activo:3,concluido:9,baja:2,contratado:0,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+    {z:'Miravalle',total:18,activo:5,concluido:6,baja:1,contratado:0,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+    {z:'Aguascalientes',total:18,activo:4,concluido:8,baja:6,contratado:0,prog:'RH Operativo Foráneo',cov:'En proceso'},
+    {z:'Puebla',total:18,activo:3,concluido:8,baja:2,contratado:1,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+    {z:'Atemajac',total:15,activo:2,concluido:4,baja:3,contratado:0,prog:'RH Operativo Foráneo',cov:'Crítico — Urgente'},
+    {z:'Tijuana',total:11,activo:2,concluido:4,baja:1,contratado:2,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+    {z:'Veracruz',total:10,activo:3,concluido:3,baja:3,contratado:0,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+    {z:'CEDIS León',total:2,activo:1,concluido:0,baja:1,contratado:0,prog:'RH Operativo Foráneo',cov:'Cubierto'},
+  ],
+  corpo:[
+    {z:'DO',total:3,activo:2,concluido:1,baja:0,contratado:0,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Mejora Continua',total:5,activo:1,concluido:2,baja:1,contratado:1,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Ecommerce',total:4,activo:1,concluido:0,baja:0,contratado:0,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Capacitación',total:2,activo:1,concluido:1,baja:0,contratado:0,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Administración',total:3,activo:1,concluido:1,baja:1,contratado:0,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Ecomerce / Diseño',total:3,activo:1,concluido:1,baja:0,contratado:1,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Inteligencia Avanzada',total:8,activo:4,concluido:2,baja:2,contratado:0,prog:'Corporativo',cov:'Cubierto'},
+    {z:'Marketing',total:3,activo:1,concluido:0,baja:1,contratado:0,prog:'Corporativo',cov:'En proceso'},
+    {z:'Sistemas TI',total:9,activo:0,concluido:1,baja:4,contratado:2,prog:'Corporativo',cov:'⏭ Proyecto Futuro',future:true},
+  ]
+};
+
+let curProg='local', curZone=null;
+
+function switchProg(p){
+  curProg=p; curZone=null;
+  document.querySelectorAll('.pt').forEach(b=>b.classList.remove('active'));
+  const map={'local':'pt-loc','foranea':'pt-for','corpo':'pt-cor'};
+  document.querySelector('.'+map[p]).classList.add('active');
+  renderBtns();
+  document.getElementById('detailPanel').classList.remove('show');
+}
+
+function renderBtns(){
+  const el=document.getElementById('zoneBtns');
+  el.innerHTML='';
+  (ZONES[curProg]||[]).forEach(z=>{
+    const b=document.createElement('button');
+    b.className='zb'+(curZone===z.z?' sel':'')+(z.future?' zb-future':'');
+    b.textContent=z.z+(z.future?' 🚀':'');
+    b.onclick=()=>selectZone(z.z);
+    el.appendChild(b);
+  });
+}
+
+function selectZone(name){
+  curZone=name; renderBtns();
+  const z=(ZONES[curProg]||[]).find(x=>x.z===name);
+  if(!z)return;
+  document.getElementById('detailPanel').classList.add('show');
+  document.getElementById('dpTitle').textContent=z.z+(z.future?' 🚀':'');
+  document.getElementById('dpSub').textContent=z.prog+(z.future?' · Este programa se activará en una siguiente fase del plan de expansión':'');
+  document.getElementById('dpTotal').textContent=z.total;
+  const convRate=z.total>0?Math.round(z.contratado/z.total*100):0;
+  const colors={activo:'#639922',concluido:'#7F77DD',baja:'#D4537E',contratado:'#EF9F27'};
+  document.getElementById('dpStats').innerHTML=
+    `<div class="dps"><div class="dpsv" style="color:${colors.activo}">${z.activo}</div><div class="dpsl">Activos</div></div>`+
+    `<div class="dps"><div class="dpsv" style="color:${colors.concluido}">${z.concluido}</div><div class="dpsl">Concluidos</div></div>`+
+    `<div class="dps"><div class="dpsv" style="color:${colors.baja}">${z.baja}</div><div class="dpsl">Bajas</div></div>`+
+    `<div class="dps"><div class="dpsv" style="color:${colors.contratado}">${z.contratado}</div><div class="dpsl">Contratados</div></div>`;
+  const bars=[{l:'Activos',v:z.activo,c:colors.activo},{l:'Concluidos',v:z.concluido,c:colors.concluido},{l:'Bajas',v:z.baja,c:colors.baja},{l:'Contratados',v:z.contratado,c:colors.contratado}];
+  const mx=Math.max(...bars.map(b=>b.v),1);
+  document.getElementById('dpBars').innerHTML=bars.map(b=>`<div class="dpbrow"><span class="dpbl">${b.l}</span><div class="dpbt"><div class="dpbf" style="width:${Math.round(b.v/mx*100)}%;background:${b.c}"></div></div><span class="dpbv">${b.v}</span></div>`).join('');
+  const covBg=z.cov==='Cubierto'?'#EAF3DE':z.cov.includes('Crítico')?'#FBEAF0':z.cov.includes('Proyecto')?'#E6F1FB':'#FAEEDA';
+  const covColor=z.cov==='Cubierto'?'#3B6D11':z.cov.includes('Crítico')?'#993556':z.cov.includes('Proyecto')?'#185FA5':'#854F0B';
+  document.getElementById('dpBadges').innerHTML=
+    `<span class="badge" style="background:${covBg};color:${covColor}">${z.cov}</span>`+
+    (convRate>0?`<span style="font-size:10px;color:#64748b">Conversión a empleo: <strong style="color:#1a1f3a">${convRate}%</strong></span>`:'');
+}
+
+function toggleVac(btn){
+  const body=document.getElementById('vacBody');
+  const chevron=document.getElementById('vacChevron');
+  const open=btn.getAttribute('aria-expanded')==='true';
+  btn.setAttribute('aria-expanded',String(!open));
+  body.style.display=open?'none':'block';
+  chevron.classList.toggle('open',!open);
+}
+
+renderBtns();
+</script>
+</body>
+</html>
